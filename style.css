@@ -951,3 +951,314 @@ button:disabled {
     height: 90px;
   }
 }
+
+/* =========================================
+   MOBILE RESPONSIVE FIX - WILD & FREE
+   Header, Navigation and Hero Image
+========================================= */
+
+/* Header navigation structure */
+
+.site-nav {
+  position: relative;
+}
+
+.site-nav summary {
+  display: none;
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-nav nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Prevent unwanted overflow */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.hero,
+.hero-copy,
+.hero-photo {
+  min-width: 0;
+}
+
+/* Better hero image positioning */
+
+.hero-photo {
+  background-size: cover;
+  background-position: center center;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 850px) {
+
+  .site-header {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .hero-copy {
+    width: 100%;
+    padding: 55px 7%;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 380px;
+    min-height: 0;
+    background-size: cover;
+    background-position: center 40%;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* HEADER */
+
+  .site-header {
+    min-height: 72px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    min-width: 0;
+    gap: 9px;
+    font-size: 11px;
+    letter-spacing: .07em;
+  }
+
+  .brand img {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+  }
+
+  .brand span {
+    line-height: 1.4;
+  }
+
+  .brand-subtitle {
+    font-size: 8px;
+    letter-spacing: .5px;
+    margin-top: 2px;
+  }
+
+  /* HAMBURGER MENU */
+
+  .site-nav {
+    flex-shrink: 0;
+  }
+
+  .site-nav summary {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid #555;
+    border-radius: 10px;
+  }
+
+  .site-nav summary span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    background: var(--yellow);
+    border-radius: 3px;
+  }
+
+  .site-nav nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 17px);
+    right: -16px;
+    width: 220px;
+    padding: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    background: var(--black);
+    border: 1px solid #454538;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 12px 25px rgba(0,0,0,.3);
+    z-index: 100;
+  }
+
+  .site-nav[open] nav {
+    display: flex;
+  }
+
+  .site-nav nav a {
+    display: block;
+    padding: 13px 14px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .site-nav nav a:hover {
+    background: #29291e;
+  }
+
+  .site-nav nav .nav-cta {
+    text-align: center;
+    margin: 4px 0;
+    background: var(--yellow);
+    color: var(--black);
+  }
+
+  /* HERO TEXT */
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: none;
+    padding: 48px 7% 42px;
+  }
+
+  .hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: .14em;
+    margin-bottom: 13px;
+  }
+
+  h1 {
+    font-size: clamp(43px, 12vw, 58px);
+    line-height: 1.08;
+  }
+
+  .hero-copy > p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 18px 0 23px;
+    max-width: 440px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .hero-actions .button {
+    padding: 13px 16px;
+    font-size: 12px;
+  }
+
+  /* HERO IMAGE */
+
+  .hero-photo {
+    display: block;
+    width: 100%;
+    height: 290px;
+    min-height: 0;
+    background-size: cover;
+    background-position: center 38%;
+    background-repeat: no-repeat;
+  }
+
+  /* GENERAL SPACING */
+
+  .section {
+    padding: 58px 5%;
+  }
+
+  /* FORM */
+
+  .listing-form,
+  .listing-note {
+    min-width: 0;
+  }
+
+  .payment-box {
+    min-width: 0;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .site-header {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .brand {
+    font-size: 9px;
+    gap: 7px;
+  }
+
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-subtitle {
+    font-size: 7px;
+  }
+
+  .site-nav summary {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-copy {
+    padding: 40px 6% 35px;
+  }
+
+  h1 {
+    font-size: 43px;
+  }
+
+  .hero-photo {
+    height: 245px;
+    background-position: center 38%;
+  }
+
+  .hero-actions {
+    gap: 8px;
+  }
+
+  .hero-actions .button {
+    padding: 12px 13px;
+    font-size: 11px;
+  }
+
+}
