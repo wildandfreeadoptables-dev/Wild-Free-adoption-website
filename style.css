@@ -1262,3 +1262,34 @@ body {
   }
 
 }
+/* DESKTOP NAVIGATION FIX */
+@media (min-width: 601px) {
+  .site-nav {
+    position: static;
+    display: flex;
+    align-items: center;
+  }
+
+  .site-nav summary {
+    display: none;
+  }
+
+  .site-nav nav {
+    display: flex !important;
+    align-items: center;
+    gap: 28px;
+    position: static;
+    width: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .site-nav nav a {
+    display: inline-block;
+    color: var(--yellow);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+}
