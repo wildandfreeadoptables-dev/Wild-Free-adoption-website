@@ -1318,36 +1318,42 @@ body {
 
 }
 
+
 /* =========================================
-   FINAL DESKTOP AND MOBILE NAVIGATION
+   WILD & FREE - MATCHING NAVIGATION STYLE
 ========================================= */
 
-/* DESKTOP */
+/* DESKTOP NAVIGATION */
 @media (min-width: 601px) {
 
   .desktop-nav {
     display: flex !important;
     align-items: center;
-    justify-content: flex-end;
-    gap: 28px;
+    gap: 12px;
     flex-wrap: nowrap;
   }
 
   .desktop-nav a {
-    color: #ffffff;
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--black) !important;
+    padding: 11px 17px;
+    border-radius: 100px;
     font-size: 14px;
+    font-weight: 700;
     white-space: nowrap;
+    transition: .2s ease;
   }
 
   .desktop-nav a:hover {
-    color: var(--yellow);
+    background: #ffffff;
+    color: var(--black) !important;
+    transform: translateY(-2px);
   }
 
   .desktop-nav .nav-cta {
     background: var(--yellow);
-    color: var(--black);
-    padding: 11px 16px;
-    border-radius: 100px;
+    color: var(--black) !important;
   }
 
   .site-nav {
@@ -1355,7 +1361,7 @@ body {
   }
 }
 
-/* MOBILE */
+/* MOBILE NAVIGATION */
 @media (max-width: 600px) {
 
   .desktop-nav {
@@ -1364,5 +1370,46 @@ body {
 
   .site-nav {
     display: block !important;
+    position: relative;
+  }
+
+  .site-nav nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 17px);
+    right: -16px;
+    width: 220px;
+    padding: 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    background: var(--black);
+    border: 1px solid #454538;
+    border-radius: 14px;
+    box-shadow: 0 12px 25px rgba(0,0,0,.3);
+    z-index: 100;
+  }
+
+  .site-nav[open] nav {
+    display: flex !important;
+  }
+
+  .site-nav nav a,
+  .site-nav nav .nav-cta {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: var(--yellow);
+    color: var(--black) !important;
+    padding: 12px 14px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .site-nav nav a:hover {
+    background: #ffffff;
+    color: var(--black) !important;
   }
 }
+
