@@ -40,15 +40,17 @@ textarea {
 }
 
 /* =========================
-   HEADER & NAVIGATION
+   HEADER
 ========================= */
 
 .site-header {
   min-height: 82px;
-  padding: 0 6.5%;
+  height: auto;
+  padding: 12px 6.5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   background: var(--black);
   color: #fff;
   position: sticky;
@@ -62,6 +64,7 @@ textarea {
   gap: 12px;
   font-weight: 700;
   letter-spacing: .12em;
+  flex-shrink: 0;
 }
 
 .brand img {
@@ -85,8 +88,14 @@ textarea {
 nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  justify-content: flex-end;
+  gap: 22px;
   font-size: 14px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  white-space: nowrap;
 }
 
 nav a:hover {
@@ -102,7 +111,7 @@ nav a:hover {
 }
 
 /* =========================
-   HOME / HERO SECTION
+   HERO / HOME
 ========================= */
 
 .hero {
@@ -112,12 +121,13 @@ nav a:hover {
   background: var(--black);
   color: #fff;
   padding-left: 7%;
-  align-items: center;
+  align-items: stretch;
 }
 
 .hero-copy {
   padding: 70px 40px 70px 0;
   max-width: 560px;
+  align-self: center;
 }
 
 .eyebrow {
@@ -183,13 +193,13 @@ h1 span {
   border: 1px solid #555;
 }
 
-/* Hero photo */
+/* Home image */
 
 .hero-photo {
   width: 100%;
-  height: 100%;
   min-height: 530px;
-  background-image:
+  height: 100%;
+  background:
     linear-gradient(90deg, rgba(23,23,14,.05), transparent),
     url('https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1400&q=85');
   background-position: center;
@@ -222,7 +232,7 @@ h1 span {
 }
 
 /* =========================
-   ANIMAL FILTERS
+   FILTERS
 ========================= */
 
 .filter-row {
@@ -249,7 +259,7 @@ h1 span {
 }
 
 /* =========================
-   ANIMAL GRID & CARDS
+   ANIMALS
 ========================= */
 
 .animal-grid {
@@ -321,7 +331,7 @@ h1 span {
 }
 
 /* =========================
-   LIST ANIMAL SECTION
+   LISTING SECTION
 ========================= */
 
 .list-section {
@@ -507,13 +517,13 @@ h1 span {
 .footer-subtitle {
   font-size: 11px;
   margin: 2px 0;
-  color: #ffffff;
+  color: #fff;
 }
 
 .footer-location {
   font-size: 11px;
   margin: 6px 0;
-  color: #dddddd;
+  color: #ddd;
 }
 
 .footer-slogan {
@@ -525,7 +535,7 @@ h1 span {
 
 .footer-copyright {
   font-size: 10px;
-  color: #aaaaaa;
+  color: #aaa;
   margin: 8px 0 4px;
   line-height: 1.4;
 }
@@ -547,7 +557,7 @@ h1 span {
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: 0.2s ease;
+  transition: .2s ease;
 }
 
 .footer-socials a svg {
@@ -562,7 +572,7 @@ h1 span {
 }
 
 /* =========================
-   ADMIN PAGE
+   ADMIN
 ========================= */
 
 .admin-page {
@@ -687,25 +697,36 @@ button:disabled {
 }
 
 /* =========================
-   TABLET RESPONSIVE
+   TABLET
 ========================= */
 
 @media (max-width: 850px) {
 
+  .site-header {
+    padding: 12px 4%;
+    gap: 12px;
+  }
+
+  nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+
   .hero {
     grid-template-columns: 1fr;
-    padding-left: 0;
+    padding: 0;
   }
 
   .hero-copy {
-    padding: 55px 7%;
+    padding: 50px 7%;
     max-width: 100%;
   }
 
   .hero-photo {
     width: 100%;
-    height: 350px;
-    min-height: 300px;
+    height: 360px;
+    min-height: 360px;
+    background-size: cover;
     background-position: center;
   }
 
@@ -723,7 +744,7 @@ button:disabled {
 }
 
 /* =========================
-   MOBILE RESPONSIVE
+   MOBILE
 ========================= */
 
 @media (max-width: 560px) {
@@ -732,11 +753,17 @@ button:disabled {
     overflow-x: hidden;
   }
 
+  /* Header becomes stacked to prevent crowding */
+
   .site-header {
-    min-height: 70px;
-    height: auto;
-    padding: 10px 5%;
-    gap: 8px;
+    position: sticky;
+    top: 0;
+    min-height: unset;
+    padding: 12px 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
   }
 
   .brand {
@@ -746,8 +773,8 @@ button:disabled {
   }
 
   .brand img {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
   }
 
   .brand-subtitle {
@@ -755,29 +782,43 @@ button:disabled {
     letter-spacing: .8px;
   }
 
+  /* Navigation scrolls horizontally instead of wrapping */
+
   nav {
-    gap: 10px;
-    font-size: 11px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 16px;
+    font-size: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 4px 0 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
   }
 
   nav a {
-    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   nav .nav-cta {
-    padding: 9px 11px;
+    padding: 9px 13px;
   }
 
-  /* Home text */
+  /* Hero text */
 
   .hero-copy {
-    padding: 42px 6%;
+    padding: 38px 6%;
   }
 
   h1 {
-    font-size: clamp(38px, 11vw, 52px);
+    font-size: clamp(38px, 10vw, 48px);
   }
 
   .hero-copy > p:not(.eyebrow) {
@@ -792,12 +833,13 @@ button:disabled {
     padding: 12px 17px;
   }
 
-  /* HOME PHOTO - FULL IMAGE STRETCHED TO BOX */
+  /* Hero photo: complete photo visible */
 
   .hero-photo {
     width: 100%;
-    height: 280px;
-    min-height: 280px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -910,40 +952,39 @@ button:disabled {
 }
 
 /* =========================
-   VERY SMALL PHONES
+   SMALL PHONES
 ========================= */
 
 @media (max-width: 380px) {
 
   .site-header {
-    padding: 8px 4%;
+    padding: 10px 4%;
   }
 
   .brand {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .brand img {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
   }
 
   nav {
-    gap: 6px;
-    font-size: 10px;
+    gap: 13px;
+    font-size: 11px;
   }
 
   nav .nav-cta {
-    padding: 8px 9px;
+    padding: 8px 11px;
   }
 
   .hero-copy {
-    padding: 35px 5%;
+    padding: 32px 5%;
   }
 
   .hero-photo {
-    height: 240px;
-    min-height: 240px;
+    aspect-ratio: 4 / 3;
   }
 
   .payment-box img {
