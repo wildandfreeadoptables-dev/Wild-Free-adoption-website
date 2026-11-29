@@ -1413,3 +1413,32 @@ body {
   }
 }
 
+/* PROFESSIONAL DESKTOP HEADER ALIGNMENT */
+
+@media (min-width: 601px) {
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 6.5%;
+    padding-right: 6.5%;
+  }
+
+  .brand {
+    flex-shrink: 0;
+  }
+
+  .desktop-nav {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
+    gap: 14px;
+  }
+
+  .desktop-nav a {
+    text-align: center;
+  }
+}
+
