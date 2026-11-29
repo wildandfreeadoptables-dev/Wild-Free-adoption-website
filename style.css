@@ -1263,61 +1263,57 @@ body {
 
 }
 
+
 /* =========================================
-   DESKTOP NAVIGATION - FINAL FIX
+   FORCE DESKTOP NAVIGATION VISIBILITY
 ========================================= */
 
-@media (min-width: 601px) {
+@media screen and (min-width: 601px) {
 
-  .site-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  header.site-header details.site-nav {
+    display: flex !important;
+    position: static !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    visibility: visible !important;
   }
 
-  .site-nav {
-    position: static;
-    display: block;
-    flex-shrink: 0;
-  }
-
-  .site-nav summary {
+  header.site-header details.site-nav > summary {
     display: none !important;
   }
 
-  .site-nav nav {
+  header.site-header details.site-nav > nav {
     display: flex !important;
-    position: static;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: nowrap;
-    gap: 28px;
-    width: auto;
-    padding: 0;
-    margin: 0;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    font-size: 14px;
+    position: static !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 28px !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
   }
 
-  .site-nav nav a {
-    display: inline-block;
-    color: #fff;
-    white-space: nowrap;
-    padding: 0;
+  header.site-header details.site-nav > nav > a {
+    display: inline-block !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    white-space: nowrap !important;
+    visibility: visible !important;
   }
 
-  .site-nav nav a:hover {
-    color: var(--yellow);
+  header.site-header details.site-nav > nav > a.nav-cta {
+    background: #ffeb00 !important;
+    color: #17170e !important;
+    padding: 11px 16px !important;
+    border-radius: 100px !important;
   }
 
-  .site-nav nav .nav-cta {
-    background: var(--yellow);
-    color: var(--black);
-    padding: 11px 16px;
-    border-radius: 100px;
-  }
 }
-
