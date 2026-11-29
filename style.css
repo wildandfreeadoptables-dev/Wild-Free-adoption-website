@@ -1317,3 +1317,52 @@ body {
   }
 
 }
+
+/* =========================================
+   FINAL DESKTOP AND MOBILE NAVIGATION
+========================================= */
+
+/* DESKTOP */
+@media (min-width: 601px) {
+
+  .desktop-nav {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+    flex-wrap: nowrap;
+  }
+
+  .desktop-nav a {
+    color: #ffffff;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .desktop-nav a:hover {
+    color: var(--yellow);
+  }
+
+  .desktop-nav .nav-cta {
+    background: var(--yellow);
+    color: var(--black);
+    padding: 11px 16px;
+    border-radius: 100px;
+  }
+
+  .site-nav {
+    display: none !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+  .desktop-nav {
+    display: none !important;
+  }
+
+  .site-nav {
+    display: block !important;
+  }
+}
