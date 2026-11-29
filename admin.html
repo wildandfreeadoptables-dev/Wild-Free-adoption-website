@@ -1,0 +1,1029 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Wild & Free | Admin</title>
+<meta name="description" content="Wild & Free animal adoption admin dashboard.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="Wild & Free logo">
+    <span>WILD <b>&</b> FREE</span>
+  </a>
+
+  <nav>
+    <a href="index.html">Public website</a>
+  </nav>
+</header>
+
+<main class="admin-wrap">
+
+<!-- =========================
+     ADMIN LOGIN
+========================= -->
+
+<section class="admin-panel" id="loginPanel">
+
+  <h2>Admin Login</h2>
+
+  <form id="loginForm" class="admin-form">
+
+    <label>
+      Email
+      <input
+        id="adminEmail"
+        type="email"
+        value="wildandfreeadoptables@gmail.com"
+        required
+        autocomplete="username">
+    </label>
+
+    <label>
+      Password
+      <input
+        id="adminPassword"
+        type="password"
+        required
+        autocomplete="current-password">
+    </label>
+
+    <button class="button full" type="submit">
+      Log in
+    </button>
+
+  </form>
+
+  <p class="admin-message" id="loginMessage" aria-live="polite"></p>
+
+</section>
+
+
+<!-- =========================
+     ADMIN DASHBOARD
+========================= -->
+
+<div id="dashboard" class="hidden">
+
+  <section class="admin-panel">
+
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+
+      <h2>Animal Management</h2>
+
+      <div class="admin-actions">
+        <button id="refreshButton" type="button">Refresh</button>
+        <button id="newAnimalButton" type="button">Add animal</button>
+        <button id="logoutButton" type="button">Log out</button>
+      </div>
+
+    </div>
+
+    <p id="dashboardMessage" class="admin-message" aria-live="polite"></p>
+
+    <div id="adminAnimals"></div>
+
+  </section>
+
+
+  <!-- =========================
+       ADD / EDIT ANIMAL
+  ========================= -->
+
+  <section class="admin-panel hidden" id="editorPanel">
+
+    <h2 id="editorTitle">Add animal</h2>
+
+    <form id="animalForm" class="admin-form">
+
+      <input type="hidden" id="animalId">
+
+
+      <!-- Animal Name -->
+
+      <label>
+        Animal name *
+        <input id="animalName" required maxlength="60">
+      </label>
+
+
+      <!-- Species -->
+
+      <label>
+        Species *
+        <select id="animalSpecies" required>
+          <option value="dog">Dog</option>
+          <option value="cat">Cat</option>
+        </select>
+      </label>
+
+
+      <!-- Age + Unit -->
+
+      <label>
+        Age *
+
+        <div style="display:flex;gap:8px;align-items:center">
+
+          <input
+            id="animalAge"
+            type="number"
+            min="0"
+            step="0.1"
+            required
+            placeholder="Age"
+            style="min-width:0;flex:1">
+
+          <select
+            id="animalAgeUnit"
+            required
+            style="width:auto;min-width:105px">
+
+            <option value="months">Months</option>
+            <option value="years" selected>Years</option>
+
+          </select>
+
+        </div>
+      </label>
+
+
+      <!-- Gender -->
+
+      <label>
+        Gender
+        <select id="animalGender">
+          <option value="Unknown">Unknown</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </label>
+
+
+      <!-- Location -->
+
+      <label>
+        Location
+        <input id="animalLocation" maxlength="100">
+      </label>
+
+
+      <!-- Availability -->
+
+      <label>
+        Status
+        <select id="animalStatus">
+          <option value="available">Available</option>
+          <option value="adopted">Adopted</option>
+        </select>
+      </label>
+
+
+      <!-- Description -->
+
+      <label class="full">
+        Description
+        <textarea id="animalDescription" maxlength="1500" rows="3"></textarea>
+      </label>
+
+
+      <!-- Health Condition -->
+
+      <label>
+        Health condition
+        <input id="healthCondition">
+      </label>
+
+
+      <!-- Vaccination Dropdown -->
+
+      <label>
+        Vaccination status
+
+        <select id="vaccinationStatus">
+          <option value="Unknown">Unknown</option>
+          <option value="Not vaccinated">Not vaccinated</option>
+          <option value="Partially vaccinated">Partially vaccinated</option>
+          <option value="Fully vaccinated">Fully vaccinated</option>
+        </select>
+
+      </label>
+
+
+      <!-- Sterilisation Dropdown -->
+
+      <label>
+        Sterilisation status
+
+        <select id="sterilisationStatus">
+          <option value="Unknown">Unknown</option>
+          <option value="Not sterilised">Not sterilised</option>
+          <option value="Sterilised">Sterilised</option>
+        </select>
+
+      </label>
+
+
+      <!-- Temperament -->
+
+      <label>
+        Temperament
+        <input id="temperament">
+      </label>
+
+
+      <!-- Special Care -->
+
+      <label class="full">
+        Special care
+        <textarea id="specialCare" rows="2"></textarea>
+      </label>
+
+
+      <!-- Photos -->
+
+      <label class="full">
+        Photos (optional when editing; 1–2 files, 5 MB each)
+
+        <input
+          id="animalPhotos"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple>
+      </label>
+
+
+      <!-- Publishing -->
+
+      <label>
+        Published
+
+        <select id="animalPublished">
+          <option value="true">Published</option>
+          <option value="false">Hidden</option>
+        </select>
+
+      </label>
+
+
+      <!-- Form Buttons -->
+
+      <div class="admin-actions full">
+
+        <button type="submit">
+          Save animal
+        </button>
+
+        <button
+          type="button"
+          class="danger"
+          id="cancelEditButton">
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+    <p id="editorMessage" class="admin-message" aria-live="polite"></p>
+
+  </section>
+
+</div>
+
+</main>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbz535cfygBLSBHX6IvMQPgjy4d0ONNnKiwPvzSRWLxA28uxkp3jjusiArJRqfGNx1Wcvw/exec';
+
+let token = sessionStorage.getItem('WFAD_TOKEN') || '';
+let animals = [];
+
+const $ = id => document.getElementById(id);
+
+
+function escapeHTML(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+
+async function api(body) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8'
+    },
+    body: JSON.stringify(body)
+  });
+
+  return res.json();
+}
+
+
+function message(id, text, kind = '') {
+  const el = $(id);
+  el.textContent = text;
+  el.className = 'admin-message ' + kind;
+}
+
+
+function setLoggedIn(on) {
+  $('loginPanel').classList.toggle('hidden', on);
+  $('dashboard').classList.toggle('hidden', !on);
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  message('loginMessage', 'Logging in…');
+
+  try {
+    const r = await api({
+      action: 'login',
+      email: $('adminEmail').value.trim(),
+      password: $('adminPassword').value
+    });
+
+    if (!r.ok) {
+      throw Error(r.error || 'Login failed');
+    }
+
+    token = r.token;
+
+    sessionStorage.setItem('WFAD_TOKEN', token);
+
+    $('adminPassword').value = '';
+
+    setLoggedIn(true);
+
+    await loadAnimals();
+
+    message('loginMessage', '');
+
+  } catch (err) {
+    message('loginMessage', err.message, 'err');
+  }
+});
+
+
+/* =========================
+   LOAD ANIMALS
+========================= */
+
+async function loadAnimals() {
+
+  message('dashboardMessage', 'Loading…');
+
+  try {
+
+    const r = await api({
+      action: 'listAdmin',
+      token
+    });
+
+    if (!r.ok) {
+      throw Error(r.error || 'Unable to load animals');
+    }
+
+    animals = r.animals || [];
+
+    renderAnimals();
+
+    message(
+      'dashboardMessage',
+      animals.length + ' animal record(s).'
+    );
+
+  } catch (err) {
+
+    message('dashboardMessage', err.message, 'err');
+
+    if (/session expired/i.test(err.message)) {
+      logout();
+    }
+
+  }
+}
+
+
+/* =========================
+   RENDER ANIMAL LIST
+========================= */
+
+function renderAnimals() {
+
+  const host = $('adminAnimals');
+
+  if (!animals.length) {
+    host.innerHTML = '<p class="empty-state">No animal records yet.</p>';
+    return;
+  }
+
+  host.innerHTML = animals.map(a => {
+
+    const pay = String(a.listingPaymentStatus || 'Not Provided');
+
+    const pics = (a.images || [])
+      .filter(Boolean)
+      .map(u => `
+        <img
+          src="${escapeHTML(u)}"
+          alt="${escapeHTML(a.name || 'Animal')} photo">
+      `)
+      .join('');
+
+    return `
+
+      <article class="admin-animal">
+
+        <h3>
+          ${escapeHTML(a.name || 'Animal')}
+          <span class="pending-badge">
+            ${escapeHTML(a.reviewStatus || '')}
+          </span>
+        </h3>
+
+        <p>
+          ${escapeHTML(a.species)}
+          · ${escapeHTML(a.age || 'Age unknown')}
+          · ${escapeHTML(a.gender)}
+          · <b>${escapeHTML(a.status)}</b>
+          · ${a.published ? 'Published' : 'Hidden'}
+        </p>
+
+        <div class="admin-photo-row">
+          ${pics}
+        </div>
+
+        <p>
+          ${escapeHTML(a.description || '')}
+        </p>
+
+        <p>
+          <b>Listing payment:</b>
+          ${escapeHTML(pay)}
+          · ₹${escapeHTML(a.listingPaymentAmount || 0)}
+          <br>
+
+          <b>UPI reference:</b>
+          ${escapeHTML(a.listingPaymentReference || '—')}
+        </p>
+
+        <div class="admin-actions">
+
+          ${
+            a.reviewStatus === 'Pending'
+            ? `
+              <button
+                type="button"
+                data-action="verify"
+                data-id="${escapeHTML(a.id)}"
+                ${pay === 'Verified' ? 'disabled' : ''}>
+                Verify ₹49 payment
+              </button>
+
+              <button
+                type="button"
+                data-action="approve"
+                data-id="${escapeHTML(a.id)}"
+                ${pay !== 'Verified' && a.listerName ? 'disabled' : ''}>
+                Approve
+              </button>
+
+              <button
+                class="danger"
+                type="button"
+                data-action="reject"
+                data-id="${escapeHTML(a.id)}">
+                Reject
+              </button>
+            `
+            : ''
+          }
+
+          <button
+            type="button"
+            data-action="edit"
+            data-id="${escapeHTML(a.id)}">
+            Edit
+          </button>
+
+          <button
+            type="button"
+            data-action="status"
+            data-id="${escapeHTML(a.id)}">
+            Mark ${a.status === 'adopted' ? 'Available' : 'Adopted'}
+          </button>
+
+          <button
+            type="button"
+            data-action="publish"
+            data-id="${escapeHTML(a.id)}">
+            ${a.published ? 'Hide' : 'Publish'}
+          </button>
+
+          <button
+            class="danger"
+            type="button"
+            data-action="delete"
+            data-id="${escapeHTML(a.id)}">
+            Delete
+          </button>
+
+        </div>
+
+      </article>
+
+    `;
+
+  }).join('');
+
+}
+
+
+/* =========================
+   ANIMAL ACTIONS
+========================= */
+
+$('adminAnimals').addEventListener('click', async e => {
+
+  const b = e.target.closest('button[data-action]');
+
+  if (!b) return;
+
+  const a = animals.find(x => x.id === b.dataset.id);
+
+  if (!a) return;
+
+  const act = b.dataset.action;
+
+  try {
+
+    b.disabled = true;
+
+    if (act === 'edit') {
+      fillEditor(a);
+      return;
+    }
+
+    if (act === 'verify') {
+
+      if (!confirm('Verify the ₹49 payment after checking your payment account?')) {
+        return;
+      }
+
+      const r = await api({
+        action: 'verifyListingPayment',
+        token,
+        id: a.id
+      });
+
+      if (!r.ok) {
+        throw Error(r.error || 'Verification failed');
+      }
+
+      message('dashboardMessage', r.message || 'Payment verified.');
+
+    }
+
+    else if (act === 'approve' || act === 'reject') {
+
+      const decision = act === 'approve' ? 'Approved' : 'Rejected';
+
+      if (!confirm(decision + ' this submission?')) {
+        return;
+      }
+
+      const r = await api({
+        action: 'reviewSubmission',
+        token,
+        id: a.id,
+        decision
+      });
+
+      if (!r.ok) {
+        throw Error(r.error || 'Review action failed');
+      }
+
+      message('dashboardMessage', r.message || 'Review updated.');
+
+    }
+
+    else if (act === 'status') {
+
+      const r = await api({
+        action: 'setStatus',
+        token,
+        id: a.id,
+        status: a.status === 'adopted' ? 'available' : 'adopted',
+        published: a.published
+      });
+
+      if (!r.ok) {
+        throw Error(r.error || 'Status update failed');
+      }
+
+    }
+
+    else if (act === 'publish') {
+
+      const r = await api({
+        action: 'setStatus',
+        token,
+        id: a.id,
+        status: a.status,
+        published: !a.published
+      });
+
+      if (!r.ok) {
+        throw Error(r.error || 'Publish change failed');
+      }
+
+    }
+
+    else if (act === 'delete') {
+
+      if (!confirm('Permanently delete this listing and its uploaded photos?')) {
+        return;
+      }
+
+      const r = await api({
+        action: 'deleteAnimal',
+        token,
+        id: a.id
+      });
+
+      if (!r.ok) {
+        throw Error(r.error || 'Delete failed');
+      }
+
+    }
+
+    await loadAnimals();
+
+  } catch (err) {
+
+    message('dashboardMessage', err.message, 'err');
+
+  } finally {
+
+    b.disabled = false;
+
+  }
+
+});
+
+
+/* =========================
+   FILL EDITOR
+========================= */
+
+function fillEditor(a) {
+
+  $('editorPanel').classList.remove('hidden');
+
+  $('editorTitle').textContent = 'Edit animal';
+
+  $('animalId').value = a.id || '';
+
+  $('animalName').value = a.name || '';
+
+  $('animalSpecies').value = a.species || 'dog';
+
+
+  /* AGE + UNIT */
+
+  const ageText = String(a.age || '').trim();
+
+  const ageMatch = ageText.match(/^([\d.]+)\s*(months?|years?)$/i);
+
+  if (ageMatch) {
+
+    $('animalAge').value = ageMatch[1];
+
+    $('animalAgeUnit').value =
+      ageMatch[2].toLowerCase().startsWith('month')
+      ? 'months'
+      : 'years';
+
+  } else {
+
+    $('animalAge').value = ageText;
+
+    $('animalAgeUnit').value = 'years';
+
+  }
+
+
+  $('animalGender').value = a.gender || 'Unknown';
+
+  $('animalLocation').value = a.location || '';
+
+  $('animalStatus').value = a.status || 'available';
+
+  $('animalDescription').value = a.description || '';
+
+  $('healthCondition').value = a.healthCondition || '';
+
+
+  /* VACCINATION */
+
+  $('vaccinationStatus').value =
+    a.vaccinationStatus || 'Unknown';
+
+
+  /* STERILISATION */
+
+  $('sterilisationStatus').value =
+    a.sterilisationStatus || 'Unknown';
+
+
+  $('temperament').value = a.temperament || '';
+
+  $('specialCare').value = a.specialCare || '';
+
+  $('animalPublished').value = String(Boolean(a.published));
+
+  $('animalPhotos').value = '';
+
+  $('editorMessage').textContent = '';
+
+  $('editorPanel').scrollIntoView({
+    behavior: 'smooth'
+  });
+
+}
+
+
+/* =========================
+   NEW ANIMAL
+========================= */
+
+function newEditor() {
+
+  fillEditor({
+    id: '',
+    species: 'dog',
+    gender: 'Unknown',
+    status: 'available',
+    published: true,
+    age: '',
+    vaccinationStatus: 'Unknown',
+    sterilisationStatus: 'Unknown'
+  });
+
+  $('editorTitle').textContent = 'Add animal';
+
+}
+
+
+$('newAnimalButton').addEventListener('click', newEditor);
+
+
+/* =========================
+   CANCEL EDIT
+========================= */
+
+$('cancelEditButton').addEventListener('click', () => {
+
+  $('editorPanel').classList.add('hidden');
+
+  $('animalForm').reset();
+
+});
+
+
+/* =========================
+   PHOTO READER
+========================= */
+
+function readPhoto(file) {
+
+  return new Promise((resolve, reject) => {
+
+    const rd = new FileReader();
+
+    rd.onload = () => resolve({
+      name: file.name,
+      data: rd.result
+    });
+
+    rd.onerror = () => reject(Error('Could not read photo file'));
+
+    rd.readAsDataURL(file);
+
+  });
+
+}
+
+
+/* =========================
+   SAVE ANIMAL
+========================= */
+
+$('animalForm').addEventListener('submit', async e => {
+
+  e.preventDefault();
+
+  message('editorMessage', 'Saving…');
+
+  const files = [...$('animalPhotos').files];
+
+  /* PHOTO VALIDATION */
+
+  if (
+    files.length > 2 ||
+    files.some(f => f.size > 5 * 1024 * 1024) ||
+    files.some(f => !['image/jpeg', 'image/png', 'image/webp'].includes(f.type))
+  ) {
+
+    message(
+      'editorMessage',
+      'Choose up to 2 JPG, PNG or WebP photos (5 MB max each).',
+      'err'
+    );
+
+    return;
+
+  }
+
+
+  /* NEW ANIMAL MUST HAVE PHOTO */
+
+  if (!$('animalId').value && !files.length) {
+
+    message(
+      'editorMessage',
+      'Add at least one photo for a new animal.',
+      'err'
+    );
+
+    return;
+
+  }
+
+
+  /* AGE VALIDATION */
+
+  const ageValue = $('animalAge').value.trim();
+
+  if (ageValue === '' || Number(ageValue) < 0) {
+
+    message('editorMessage', 'Enter a valid animal age.', 'err');
+
+    return;
+
+  }
+
+
+  /* AGE FORMATTING */
+
+  const ageNumber = Number(ageValue);
+
+  const ageUnit = $('animalAgeUnit').value;
+
+  const formattedAge =
+    ageNumber + ' ' +
+    (ageNumber === 1
+      ? ageUnit.slice(0, -1)
+      : ageUnit);
+
+
+  try {
+
+    const body = {
+
+      action: 'saveAnimal',
+
+      token,
+
+      id: $('animalId').value,
+
+      name: $('animalName').value.trim(),
+
+      species: $('animalSpecies').value,
+
+      age: formattedAge,
+
+      gender: $('animalGender').value,
+
+      location: $('animalLocation').value.trim(),
+
+      description: $('animalDescription').value.trim(),
+
+      healthCondition: $('healthCondition').value.trim(),
+
+      vaccinationStatus: $('vaccinationStatus').value,
+
+      sterilisationStatus: $('sterilisationStatus').value,
+
+      temperament: $('temperament').value.trim(),
+
+      specialCare: $('specialCare').value.trim(),
+
+      status: $('animalStatus').value,
+
+      published: $('animalPublished').value === 'true',
+
+      photos: await Promise.all(files.map(readPhoto))
+
+    };
+
+
+    const r = await api(body);
+
+    if (!r.ok) {
+      throw Error(r.error || 'Save failed');
+    }
+
+
+    message('editorMessage', 'Saved.');
+
+    $('animalForm').reset();
+
+    $('editorPanel').classList.add('hidden');
+
+    await loadAnimals();
+
+
+  } catch (err) {
+
+    message('editorMessage', err.message, 'err');
+
+  }
+
+});
+
+
+/* =========================
+   REFRESH
+========================= */
+
+$('refreshButton').addEventListener('click', loadAnimals);
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logout() {
+
+  token = '';
+
+  sessionStorage.removeItem('WFAD_TOKEN');
+
+  setLoggedIn(false);
+
+  animals = [];
+
+  $('adminAnimals').innerHTML = '';
+
+}
+
+$('logoutButton').addEventListener('click', logout);
+
+
+/* =========================
+   INITIAL SESSION
+========================= */
+
+if (token) {
+
+  setLoggedIn(true);
+
+  loadAnimals();
+
+} else {
+
+  setLoggedIn(false);
+
+}
+
+</script>
+
+</body>
+</html>

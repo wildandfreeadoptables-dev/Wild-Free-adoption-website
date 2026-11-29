@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wild & Free | Animal Adoption</title>
+  <meta name="description" content="Adopt a rescued animal or list an animal for adoption with Wild & Free.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#adopt">
+    <img src="logo.png" alt="Wild & Free logo">
+    <span>
+      WILD <b>&</b> FREE ADOPTABLES
+      <small class="brand-subtitle">Animal Welfare Charitable Trust</small>
+    </span>
+  </a>
+
+  <nav>
+    <a href="#adopt">Adopt</a>
+    <a class="nav-cta" href="#list">List an Animal</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">GIVE THEM A SECOND CHANCE</p>
+
+      <h1>
+        Adopt.<br>
+        <span>Don't Shop.</span>
+      </h1>
+
+      <p>
+        Every animal deserves a safe home, kindness and a chance to begin again.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button" href="#adopt">Meet the animals</a>
+        <a class="button button-outline" href="#list">List an animal</a>
+      </div>
+    </div>
+
+    <div class="hero-photo" role="img" aria-label="Rescued dog"></div>
+  </section>
+
+
+  <!-- ADOPTION SECTION -->
+
+  <section id="adopt" class="section adopt-section">
+
+    <div class="section-heading">
+      <p class="eyebrow">READY FOR A HOME</p>
+      <h2>Adopt</h2>
+      <p>Meet animals looking for their loving forever homes.</p>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="dog">Dogs</button>
+      <button class="filter" data-filter="cat">Cats</button>
+    </div>
+
+    <div id="animalGrid" class="animal-grid">
+      <p class="loading">Loading animals…</p>
+    </div>
+
+  </section>
+
+
+  <!-- LIST AN ANIMAL SECTION -->
+
+  <section id="list" class="section list-section">
+
+    <div class="section-heading">
+      <p class="eyebrow">HELP THEM FIND A HOME</p>
+      <h2>List an Animal</h2>
+      <p>
+        Submit an animal for adoption. Listings are reviewed before they appear publicly.
+      </p>
+    </div>
+
+    <div class="listing-layout">
+
+      <form id="publicListingForm" class="listing-form">
+
+        <div class="form-grid">
+
+          <!-- Animal name (OPTIONAL) -->
+          <label>
+            Animal name
+            <input id="publicName" name="name" maxlength="60">
+          </label>
+
+          <!-- Species (REQUIRED) -->
+          <label>
+            Species *
+            <select id="publicSpecies" name="species" required>
+              <option value="">Select</option>
+              <option value="dog">Dog</option>
+              <option value="cat">Cat</option>
+            </select>
+          </label>
+
+          <!-- Age (OPTIONAL) -->
+          <label>
+            Age
+            <input
+              id="publicAge"
+              name="age"
+              maxlength="40"
+              placeholder="e.g. 6 months">
+          </label>
+
+          <!-- Gender -->
+          <label>
+            Gender
+            <select id="publicGender" name="gender">
+              <option>Unknown</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </label>
+
+          <!-- Location -->
+          <label class="full">
+            Location
+            <input
+              id="publicLocation"
+              name="location"
+              maxlength="100"
+              placeholder="Area / town">
+          </label>
+
+          <!-- Description -->
+          <label class="full">
+            Description
+            <textarea
+              id="publicDescription"
+              name="description"
+              maxlength="1500"
+              rows="4"
+              placeholder="Tell us about the animal…"></textarea>
+          </label>
+
+          <!-- Photos (REQUIRED) -->
+          <label class="full">
+            Animal photos * (1–2 photos, max 5 MB each)
+            <input
+              id="publicPhotos"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              required>
+          </label>
+
+          <!-- Submitter name -->
+          <label>
+            Submitter name *
+            <input id="listerName" required maxlength="80">
+          </label>
+
+          <!-- Phone -->
+          <label>
+            Phone number *
+            <input
+              id="listerPhone"
+              required
+              inputmode="tel"
+              maxlength="20">
+          </label>
+
+          <!-- Email -->
+          <label class="full">
+            Email (optional)
+            <input id="listerEmail" type="email">
+          </label>
+
+        </div>
+
+
+        <!-- PAYMENT INFORMATION -->
+
+        <div class="payment-box">
+
+          <div>
+            <p class="eyebrow">LISTING FEE</p>
+            <h3>₹49</h3>
+
+            <p>
+              Scan the QR code and pay ₹49.
+              Enter the UPI transaction reference below if available.
+              Payment is manually checked by the admin.
+            </p>
+          </div>
+
+          <img src="qr.png" alt="UPI payment QR code">
+
+        </div>
+
+
+        <!-- UPI TRANSACTION REFERENCE (OPTIONAL) -->
+
+        <label>
+          UPI transaction reference (optional)
+          <input
+            id="paymentReference"
+            maxlength="50"
+            placeholder="Enter transaction reference (optional)">
+        </label>
+
+
+        <!-- PAYMENT CONFIRMATION -->
+
+        <label class="check-label">
+          <input id="paymentConfirmation" type="checkbox" required>
+          <span>
+            I have paid the ₹49 listing fee. Transaction reference is optional.
+          </span>
+        </label>
+
+
+        <!-- CONSENT -->
+
+        <label class="check-label">
+          <input id="publicConsent" type="checkbox" required>
+          <span>
+            I confirm that I have permission to share these details and photos for adoption.
+          </span>
+        </label>
+
+
+        <!-- SPAM PROTECTION -->
+
+        <input
+          class="website-field"
+          id="website"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true">
+
+
+        <!-- SUBMIT -->
+
+        <button
+          class="button submit-button"
+          id="publicSubmitButton"
+          type="submit">
+          Submit for Review
+        </button>
+
+        <p id="publicFormMessage" class="form-message" aria-live="polite"></p>
+
+      </form>
+
+
+      <!-- SUBMISSION NOTES -->
+
+      <aside class="listing-note">
+
+        <h3>Before submitting</h3>
+
+        <ul>
+          <li>Use clear, recent animal photos.</li>
+          <li>Provide an accurate location and description.</li>
+          <li>Listings remain private until payment is checked and the submission is approved.</li>
+          <li>Payment reference alone is not proof of payment.</li>
+        </ul>
+
+      </aside>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+  <div class="footer-brand">
+    <img src="logo.png" alt="Wild & Free Logo">
+    <h2>WILD & FREE</h2>
+    <p class="footer-subtitle">Animal Rescue & Rehabilitation Centre</p>
+  </div>
+
+  <p class="footer-location">Silchar, Assam</p>
+
+  <p class="footer-slogan">Adopt love. Don't shop.</p>
+
+  <p class="footer-copyright">
+    © 2026 Wild & Free Animal Rescue. All rights reserved.
+  </p>
+
+  <div class="footer-socials">
+
+    <!-- Facebook -->
+    <a
+      href="https://www.facebook.com/wildandfreeanimalrescue/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Facebook">
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor"
+          d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.4V10H7.5v3h2.7v8z"/>
+      </svg>
+
+    </a>
+
+
+    <!-- Instagram -->
+    <a
+      href="https://www.instagram.com/wildandfree_animalrescue/?hl=en"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Instagram">
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"
+          fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4.2"
+          fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="17.8" cy="6.5" r="1.2" fill="currentColor"/>
+      </svg>
+
+    </a>
+
+
+    <!-- WhatsApp -->
+    <a
+      href="https://wa.me/918811857401"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp">
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor"
+          d="M20.5 3.5A11.8 11.8 0 0 0 3.2 19.3L1.7 22.8l3.8-1.4a11.8 11.8 0 0 0 5.3 1.3h.1A11.8 11.8 0 0 0 20.5 3.5ZM10.9 20.5a9.8 9.8 0 0 1-4.8-1.3l-.3-.2-2.2.8.8-2.1-.2-.4a9.7 9.7 0 1 1 9.8 3.6h-2.9Zm5.3-7.2c-.3-.2-1.6-.8-1.9-.9s-.5-.2-.7.2-.8.9-1 .9-.3.2-.6 0a7.9 7.9 0 0 1-2.3-1.4 8.6 8.6 0 0 1-1.6-2c-.2-.3 0-.4.2-.6l.4-.5c.2-.2.2-.4.3-.6s0-.4-.1-.6c-.1-.2-.7-1.5-.9-2-.2-.5-.5-.4-.7-.4h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.2 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 4.9 6.2 6.2 0 0 0 3.7.9 3.1 3.1 0 0 0 2.1-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.5Z"/>
+      </svg>
+
+    </a>
+
+  </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
