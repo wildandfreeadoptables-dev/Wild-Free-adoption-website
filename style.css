@@ -31,3 +31,65 @@
   }
 
 }
+/* =========================================
+   MOBILE HEADER & NAVIGATION FIX
+========================================= */
+
+@media (max-width: 560px) {
+
+  .site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 12px;
+  }
+
+  .site-header .brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .site-header nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .site-header nav a,
+  .site-header nav a.nav-cta {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+    margin: 0;
+    padding: 11px 4px;
+
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-header nav a:hover {
+    background: var(--yellow);
+    color: var(--black);
+    opacity: 0.85;
+  }
+
+}
